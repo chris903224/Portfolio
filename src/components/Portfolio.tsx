@@ -75,6 +75,16 @@ const CERT_META: CertMeta[] = [
     issuer: 'SIMS Southern Institute of Maritime',
     date: 'August, 2025',
   },
+  {
+    title: 'Certificate of Completion – Work Immersion',
+    issuer: 'Global Knowledge × Professional Review Network, Inc.',
+    date: 'March 4, 2025',
+  },
+  {
+    title: 'Certificate of Recognition – NSTP',
+    issuer: 'National Service Training Program',
+    date: 'April 13, 2026',
+  },
 ];
 
 type ExpMeta = { role: string; org: string; period: string; points: string[] };

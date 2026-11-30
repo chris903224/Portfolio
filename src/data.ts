@@ -91,9 +91,14 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-// Isang certificate lang (Collaborative Robot TESDA NC3)
+// Certificates
+// 1. certificate1.png — Collaborative Robot TESDA NC3
+// 2. certificate2.png — Certificate of Completion – Work Immersion (80-hour Work Immersion Program at Global Knowledge in partnership with Professional Review Network, Inc., March 4, 2025)
+// 3. certificate3.png — Certificate of Recognition – National Service Training Program (NSTP) (April 13, 2026)
 export const CERT_IMAGES = [
   '/certificate1.png',
+  '/certificate2.png',
+  '/certificate3.png',
 ];
 
 export const EXP_IMAGES = [

@@ -4,7 +4,7 @@ import { Aurora } from './Aurora';
 import '../styles/contact.css';
 
 const EMAIL = 'christianvillanueva9@gmail.com';
-const DEFAULT_NOTE = 'Sends through your default email app.';
+const DEFAULT_NOTE = 'I usually reply within 24 hours.';
 
 const LINKS = [
   { icon: 'fa-solid fa-envelope', label: 'Email', value: EMAIL, href: `mailto:${EMAIL}` },
@@ -22,27 +22,39 @@ export function Contact() {
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (sending) return;
 
-    const f = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const f = new FormData(form);
     const name = String(f.get('name') ?? '').trim();
     const email = String(f.get('email') ?? '').trim();
     const message = String(f.get('message') ?? '').trim();
 
-    const subject = `Portfolio message from ${name}`;
-    const body = `${message}\n\n${name} (${email})`;
-
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
     setSending(true);
-    setMsg('Opening your email app…');
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => {
-      setMsg('');
-      setSending(false);
-    }, 4000);
+    setMsg('Sending your message…');
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, message }),
+      });
+
+      if (!res.ok) throw new Error('Failed');
+
+      setMsg('Message sent! I’ll get back to you soon. ✅');
+      form.reset();
+    } catch (err) {
+      setMsg('Something went wrong. Please try again or email me directly.');
+    } finally {
+      window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => {
+        setMsg('');
+        setSending(false);
+      }, 5000);
+    }
   };
 
   return (
@@ -124,7 +136,7 @@ export function Contact() {
             </label>
 
             <button type="submit" className="ct-btn" disabled={sending}>
-              {sending ? 'Opening…' : 'Send Message'}
+              {sending ? 'Sending…' : 'Send Message'}
               <i className="fa-solid fa-paper-plane" aria-hidden="true" />
             </button>
 
